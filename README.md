@@ -10,6 +10,8 @@ adds the rest, so applications don't each write their own providers.
 | Discord | `discord` | `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | |
 | LINE | `line` | `LINE_CLIENT_ID` / `LINE_CLIENT_SECRET` | No email (LINE only issues it in the ID token) |
 
+Try the live demo at [laravel-go-social.invokable.net](https://laravel-go-social.invokable.net/) — GitLab, Discord, and LINE logins are all verified working.
+
 ## Installation
 
 ```shell
