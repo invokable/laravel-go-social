@@ -5,8 +5,12 @@ Laravel for Go 向けソーシャルログインプロバイダーを1つのモ�
 ## まず読むもの
 
 - 公式ドキュメント: [laravel/go-framework の docs/social-login.md](https://github.com/laravel/go-framework/blob/0.x/docs/social-login.md)（`0.x` ブランチ）。プロバイダーの仕組み、ルート、資格情報の読み方、動的なクライアント資格情報などはここが正です。
-- 既存コード: `social.go`（登録）と `gitlab.go` / `discord.go` / `line.go`（プロバイダー）。GitLab・Discord・LINE は実機でログイン確認済みなので、構成の参考にしてよいです。
-- 追加するプロバイダー側の仕様は、そのプロバイダーの公式ドキュメントで最新情報を確認してください。参照実装として渡される古いPHP版は、現在も動作するか不明な場合があります（issueに明記がある場合はそちらに従う）。
+- 既存コード: `social.go`（登録）と `gitlab.go` / `discord.go` / `line.go` / `amazon.go`（プロバイダー）。GitLab・Discord・LINE は実機でログイン確認済みなので、構成の参考にしてよいです。Amazon は実装済みですが実機確認は未実施です。
+- 追加するプロバイダー側の仕様は、原則としてRust版（invokable/laravel-rust-social）の実装に合わせてください。公式ドキュメントや古いPHP版での再調査は、Rust版だけでは判断できない場合のみ行い、その理由をPR本文に書いてください。
+
+## 進め方（Rust先行）
+
+- 新しいプロバイダーは原則としてRust版（invokable/laravel-rust-social）のマージ後に着手し、仕様上の判断はRust版に合わせる。公式ドキュメントや古いPHP版での再調査は、Rust版だけでは判断できない場合のみ行う。
 
 ## 構成
 
