@@ -1,6 +1,6 @@
 // Package social adds social login providers to a Laravel for Go
 // application. Laravel ships Google, GitHub, and Microsoft; this package
-// adds GitLab, Discord, and LINE in one module.
+// adds GitLab, Discord, LINE, and Amazon in one module.
 //
 // Install it in bootstrap/app.go:
 //
@@ -16,7 +16,7 @@
 // as the social login guide describes.
 //
 // To register only some providers, set the fields of the value New
-// returns, or call the GitLab, Discord, and Line functions from the
+// returns, or call the GitLab, Discord, Line, and Amazon functions from the
 // application's own Register function. A provider the application
 // registers under the same name replaces this package's.
 package social
@@ -34,11 +34,13 @@ type Providers struct {
 	Discord bool
 	// Line registers the line provider.
 	Line bool
+	// Amazon registers the amazon provider.
+	Amazon bool
 }
 
 // New returns the package with every provider enabled.
 func New() *Providers {
-	return &Providers{GitLab: true, Discord: true, Line: true}
+	return &Providers{GitLab: true, Discord: true, Line: true, Amazon: true}
 }
 
 // Register installs the enabled providers in an application.
@@ -51,6 +53,9 @@ func (p *Providers) Register(app *laravel.Registrar) error {
 	}
 	if p.Line {
 		app.SocialProvider("line", Line(app))
+	}
+	if p.Amazon {
+		app.SocialProvider("amazon", Amazon(app))
 	}
 
 	return nil
