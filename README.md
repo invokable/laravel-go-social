@@ -11,7 +11,7 @@ adds the rest, so applications don't each write their own providers.
 | LINE | `line` | `LINE_CLIENT_ID` / `LINE_CLIENT_SECRET` | No email (LINE only issues it in the ID token) |
 | Amazon | `amazon` | `AMAZON_CLIENT_ID` / `AMAZON_CLIENT_SECRET` | `profile` includes email, which is treated as unverified |
 
-Try the live demo at [laravel-go-social.invokable.net](https://laravel-go-social.invokable.net/) — GitLab, Discord, and LINE logins are all verified working.
+Try the live demo at [laravel-go-social.invokable.net](https://laravel-go-social.invokable.net/) — GitLab, Discord, LINE, and Amazon logins are all verified working (Amazon verified on 2026-12-23; its button is currently disabled in the demo because an unused Amazon Developer account can be deleted).
 
 ## Installation
 
